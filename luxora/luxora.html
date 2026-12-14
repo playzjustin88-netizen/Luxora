@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUXORA | Digital Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d17;color:white;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25283a}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#a78bfa}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;font-weight:bold}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#21163f,#101525)}
+.hero h1{font-size:48px;margin:12px 0}
+.hero p{color:#bbb;max-width:480px;line-height:1.7}
+.purple{background:#a78bfa;color:#160d2b}
+main{padding:35px 7%}
+input{background:#171c2c;border:1px solid #343a50;color:white;padding:14px;border-radius:10px;width:100%;margin:15px 0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 25px}
+.filters button{background:#202438;color:white}
+.filters button.active{background:#a78bfa;color:#150c28}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#171c2c;border:1px solid #30364c;border-radius:15px;padding:22px}
+.emoji{font-size:36px}
+.card h3{margin:12px 0 5px}
+.card p{color:#aab1c4;font-size:14px;line-height:1.5}
+.card button{background:#a78bfa;color:#170e2c;margin-top:10px}
+footer{text-align:center;padding:30px;color:#8991a7;border-top:1px solid #25283a;margin-top:50px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:37px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">LUXORA<span>.</span></div>
+ <button class="purple" onclick="alert('Customer accounts coming soon!')">My Account</button>
+</header>
+
+<section class="hero">
+ <h1>YOUR DIGITAL<br>WORLD STARTS HERE.</h1>
+ <p>Discover games, gift cards, subscriptions and digital products at Luxora.</p>
+ <button class="purple" onclick="document.getElementById('products').scrollIntoView()">Explore Products</button>
+</section>
+
+<main id="products">
+ <h2>Explore our store</h2>
+ <input id="search" placeholder="Search products..." oninput="render()">
+
+ <div class="filters">
+  <button class="active" onclick="filter('All',this)">All</button>
+  <button onclick="filter('Games',this)">Games</button>
+  <button onclick="filter('Subscriptions',this)">Subscriptions</button>
+  <button onclick="filter('Gift Cards',this)">Gift Cards</button>
+  <button onclick="filter('Top-ups',this)">Top-ups</button>
+ </div>
+
+ <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+ © 2026 LUXORA. All rights reserved.<br>
+Digital products marketplace.
+</footer>
+
+<script>
+const products=[
+ {name:"Minecraft Java Edition",cat:"Games",emoji:"⛏️"},
+ {name:"Minecraft Deluxe",cat:"Games",emoji:"🟩"},
+ {name:"Discord Nitro",cat:"Subscriptions",emoji:"💠"},
+ {name:"Roblox",cat:"Top-ups",emoji:"🎮"},
+ {name:"Steam Gift Cards",cat:"Gift Cards",emoji:"🕹️"},
+ {name:"Google Play",cat:"Gift Cards",emoji:"▶️"},
+ {name:"Mobile Legends",cat:"Top-ups",emoji:"⚔️"},
+ {name:"Game Gift Cards",cat:"Gift Cards",emoji:"🎁"}
+];
+
+let current="All";
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+ (current==="All"||p.cat===current)&&
+ p.name.toLowerCase().includes(query)
+ );
+ document.getElementById("grid").innerHTML=filtered.map(p=>`
+ <div class="card">
+  <div class="emoji">${p.emoji}</div>
+  <h3>${p.name}</h3>
+  <p>${p.cat} · Check availability</p>
+  <button onclick="details('${p.name}')">View Product</button>
+ </div>`).join("");
+}
+
+function filter(cat,btn){
+ current=cat;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+
+function details(name){
+ alert(name+"\\n\\nProduct ordering will be enabled after supplier API integration.");
+}
+
+render();
+</script>
+</body>
+</html>
